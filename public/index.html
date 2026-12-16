@@ -1,20 +1,170 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>SmartNotes AI</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartNotes AI — A Space to Learn</title>
+    <link rel="stylesheet" href="/style.css?v=5">
+    <script src="/script.js?v=5" defer></script>
 </head>
-<body>
-    <h1>Welcome to SmartNotes AI</h1>
-    <p>Developed by Mohit Sharma</p>
-    <input id="topic" type="text" placeholder="Enter topic name">
 
-<textarea id="notes" placeholder="Enter your study notes"></textarea>
+<body class="dark">
 
-<button id="saveBtn">Summarize & Save</button>
+    <aside class="sidebar">
 
-<h2>Saved Notes</h2>
-<div id="savedNotes"></div>
-<script src="script.js"></script>
+        <div class="brand">
+            <div class="logo">✳</div>
+            <span>smartnotes<span class="accent">.</span></span>
+        </div>
+
+        <div class="brand-subtitle">A space to learn.</div>
+
+        <button id="newNoteBtn" class="new-note">
+            <span>＋</span> New note
+        </button>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <a href="#library" class="nav-link">
+            ▤ &nbsp; My library
+        </a>
+
+        <div class="sidebar-label">RECENT NOTES</div>
+
+        <div id="recentNotes"></div>
+
+        <div class="profile">
+            <div class="avatar">MS</div>
+            <div>
+                <strong>Mohit Sharma</strong>
+                <small>Study workspace</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <span>SmartNotes / Workspace</span>
+
+            <button id="themeBtn" aria-label="Switch theme">
+                ☀
+            </button>
+        </header>
+
+        <div class="workspace">
+
+            <section class="hero">
+
+                <div class="hero-symbol">✳</div>
+
+                <div class="eyebrow">
+                    A BETTER WAY TO STUDY
+                </div>
+
+                <h1>
+                    Make learning<br>
+                    <em>feel effortless.</em>
+                </h1>
+
+                <p>
+                    Less reading. Deeper understanding.
+                </p>
+
+            </section>
+
+            <section class="composer">
+
+                <label for="notes" class="field-label">
+                    YOUR STUDY MATERIAL
+                </label>
+
+                <textarea
+                    id="notes"
+                    maxlength="30000"
+                    placeholder="Paste your notes, textbook content or a concept you want to understand..."></textarea>
+
+                <div class="composer-footer">
+
+                    <select id="studyMode" aria-label="Study mode">
+
+                        <option value="summary">Summarize</option>
+
+                        <option value="simple">
+                            Explain simply
+                        </option>
+
+                        <option value="revision">
+                            Exam revision
+                        </option>
+
+                        <option value="flashcards">
+                            Flashcards
+                        </option>
+
+                        <option value="quiz">
+                            Practice quiz
+                        </option>
+
+                    </select>
+
+                    <div class="composer-actions">
+
+                        <span id="wordCount">0 words</span>
+
+                        <button id="saveBtn" class="primary-btn">
+                            Generate ↗
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div id="statusMessage" role="status"></div>
+
+            <p class="tagline">
+                Your thoughts, simplified.
+            </p>
+
+            <section id="library">
+
+                <div class="library-header">
+
+                    <div>
+                        <div class="eyebrow">
+                            YOUR KNOWLEDGE COLLECTION
+                        </div>
+
+                        <h2>Your library</h2>
+                    </div>
+
+                    <span id="noteCount">0 notes</span>
+
+                </div>
+
+                <input
+                    id="searchNotes"
+                    type="search"
+                    placeholder="Search your notes..."
+                    aria-label="Search notes">
+
+                <div id="savedNotes"></div>
+
+            </section>
+
+            <footer>
+                SmartNotes AI — Designed for curious minds.
+                <br>
+                Developed by Mohit Sharma
+            </footer>
+
+        </div>
+
+    </main>
+
 </body>
 </html>
