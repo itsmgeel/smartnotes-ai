@@ -1,6 +1,15 @@
 
 # SmartNotes AI
 
+## Live Demo
+
+[🚀 Launch SmartNotes AI](https://smartnotes-ai-35lk.onrender.com)
+
+- Password-protected demo.
+- Access credentials available upon request.
+- Hosted on Render with MongoDB Atlas.
+- Initial loading may take longer due to free cloud hosting.
+
 SmartNotes AI is an AI-powered full-stack study application
 that transforms study material into structured and
 easy-to-understand learning content.
