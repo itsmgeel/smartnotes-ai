@@ -8,6 +8,59 @@ const path = require("path");
 const { GoogleGenAI } = require("@google/genai");
 
 const app = express();
+// Password protection for online demo
+
+if (process.env.RENDER === "true") {
+
+    const password = process.env.DEMO_PASSWORD;
+
+    if (!password) {
+        throw new Error("Demo password is missing");
+    }
+
+    const credentials = Buffer.from(
+        "demo:" + password
+    ).toString("base64");
+
+    app.use((req, res, next) => {
+
+        if (
+            req.headers.authorization ===
+            "Basic " + credentials
+        ) {
+            return next();
+        }
+
+        res.setHeader(
+            "WWW-Authenticate",
+            'Basic realm="SmartNotes AI"'
+        );
+
+        res.status(401).send("Authentication required");
+    });
+}
+
+// Hourly AI usage limit
+
+let requestCount = 0;
+let resetTime = Date.now() + 3600000;
+
+app.post("/api/notes", (req, res, next) => {
+
+    if (Date.now() >= resetTime) {
+        requestCount = 0;
+        resetTime = Date.now() + 3600000;
+    }
+
+    if (requestCount >= 20) {
+        return res.status(429).json({
+            message: "Hourly AI usage limit reached."
+        });
+    }
+
+    requestCount++;
+    next();
+});
 
 const PORT = process.env.PORT || 3000;
 
