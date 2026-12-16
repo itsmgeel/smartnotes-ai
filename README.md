@@ -76,9 +76,16 @@ public deployment.
 
 ## Developer
 
-Mohit Sharma
+
+## Developer
+
+**Mohit Sharma**
 
 Aspiring Full Stack Developer
 
-University Maharaja College
+University Maharaja College  
 University of Rajasthan, Jaipur
+
+### Connect with me
+
+[![Instagram](https://img.shields.io/badge/Instagram-@itsmgeel-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/itsmgeel/)
